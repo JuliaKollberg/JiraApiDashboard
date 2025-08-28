@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>My Jira Issues</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
+</head>
+<body class="p-8 bg-gray-100">
+<h1 class="text-2xl font-bold mb-4">My Jira Issues</h1>
+
+<!-- New Issue Form -->
+<div class="mb-6 p-4 bg-white rounded shadow">
+  <h2 class="font-bold mb-2">Create New Issue</h2>
+  <form th:action="@{/create-issue}" method="post" class="space-y-2">
+    <input type="text" name="summary" placeholder="Summary" required
+           class="border p-2 rounded w-full">
+    <input type="text" name="description" placeholder="Description"
+           class="border p-2 rounded w-full">
+    <input type="text" name="projectKey" placeholder="Project Key (e.g., TEST)" required
+           class="border p-2 rounded w-full">
+    <select name="issueType" required class="border p-2 rounded w-full">
+      <option value="Task">Task</option>
+      <option value="Bug">Bug</option>
+      <option value="Story">Story</option>
+    </select>
+    <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded">Create</button>
+  </form>
+</div>
+
+<!-- Existing Issues Table -->
+<table class="min-w-full bg-white rounded shadow">
+  <thead>
+  <tr class="bg-gray-200 text-left">
+    <th class="py-2 px-4">Key</th>
+    <th class="py-2 px-4">Summary</th>
+    <th class="py-2 px-4">Status</th>
+    <th class="py-2 px-4">Assignee</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="issue : ${issues}" class="border-b">
+    <td class="py-2 px-4" th:text="${issue.key}"></td>
+    <td class="py-2 px-4" th:text="${issue.summary}"></td>
+    <td class="py-2 px-4" th:text="${issue.status}"></td>
+    <td class="py-2 px-4" th:text="${issue.assignee}"></td>
+  </tr>
+  </tbody>
+</table>
+</body>
+</html>
